@@ -1,0 +1,14 @@
+package com.example.booklibrary.user.dto;
+
+import com.example.booklibrary.user.Role;
+
+public record UserResponse(
+        Long id,
+        String firstName,
+        String lastName,
+        String email,
+        Role role
+) {}
+
+
+
