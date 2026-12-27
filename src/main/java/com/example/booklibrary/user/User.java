@@ -1,5 +1,5 @@
-package com.example.booklibrary.user;
 
+package com.example.booklibrary.user;
 
 import jakarta.persistence.*;
 
@@ -13,13 +13,13 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String firstName;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String lastName;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 255)
     private String email;
 
     @Column(nullable = false)
@@ -29,11 +29,20 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    protected User(){}
+    protected User() {
+        // Required by JPA
+    }
 
-    public User(String firstName, String lastName, String email, String password, Role role) {
+    public User(
+            String firstName,
+            String lastName,
+            String email,
+            String password,
+            Role role
+    ) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -44,6 +53,10 @@ public class User {
     @PrePersist
     private void onCreate() {
         this.createdAt = LocalDateTime.now();
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getFirstName() {
@@ -85,5 +98,4 @@ public class User {
     public void setPassword(String password) {
         this.password = password;
     }
-
 }
