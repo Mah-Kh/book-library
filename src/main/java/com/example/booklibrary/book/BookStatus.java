@@ -1,4 +1,4 @@
-package com.example.bookLibrary.book;
+package com.example.booklibrary.book;
 
 public enum BookStatus {
     AVAILABLE,
