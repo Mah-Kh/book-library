@@ -1,3 +1,4 @@
+
 package com.example.booklibrary.borrowing;
 
 import com.example.booklibrary.book.Book;
@@ -49,6 +50,22 @@ public class Borrowing {
         this.borrowDate = LocalDateTime.now();
     }
 
+    public void markAsReturned() {
+
+        if (this.status != BorrowingStatus.BORROWED) {
+            throw new IllegalStateException(
+                    "This borrowing has already been returned."
+            );
+        }
+
+        this.returnDate = LocalDateTime.now();
+        this.status = BorrowingStatus.RETURNED;
+    }
+
+    public boolean isActive() {
+        return this.status == BorrowingStatus.BORROWED;
+    }
+
     public Long getId() {
         return id;
     }
@@ -75,13 +92,5 @@ public class Borrowing {
 
     public BorrowingStatus getStatus() {
         return status;
-    }
-
-    public void setReturnDate(LocalDateTime returnDate) {
-        this.returnDate = returnDate;
-    }
-
-    public void setStatus(BorrowingStatus status) {
-        this.status = status;
     }
 }

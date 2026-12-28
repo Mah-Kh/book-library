@@ -3,6 +3,7 @@ package com.example.booklibrary.common;
 
 import com.example.booklibrary.book.BookNotFoundException;
 import com.example.booklibrary.book.DuplicateIsbnException;
+import com.example.booklibrary.borrowing.DuplicateActiveBorrowingException;
 import com.example.booklibrary.user.DuplicateEmailException;
 import com.example.booklibrary.user.UserNotFoundException;
 
@@ -80,5 +81,24 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("errors", errors));
+    }
+
+    // Handles invalid business state transitions
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<Map<String, String>> handleIllegalState(
+            IllegalStateException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(DuplicateActiveBorrowingException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicateActiveBorrowing(
+            DuplicateActiveBorrowingException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(Map.of("error", ex.getMessage()));
     }
 }

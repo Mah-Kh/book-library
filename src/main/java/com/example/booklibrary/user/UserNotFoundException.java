@@ -1,3 +1,4 @@
+
 package com.example.booklibrary.user;
 
 public class UserNotFoundException extends RuntimeException {
@@ -11,5 +12,10 @@ public class UserNotFoundException extends RuntimeException {
                 "User not found with id: " + id
         );
     }
-}
 
+    public static UserNotFoundException byEmail(String email) {
+        return new UserNotFoundException(
+                "User not found with email: " + email
+        );
+    }
+}
